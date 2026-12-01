@@ -3,6 +3,8 @@ package com.example.proyectoroom.entity;
 import androidx.room.Embedded;
 import androidx.room.Relation;
 
+import java.util.List;
+
 public class TareaUsuario {
     @Embedded
     private Usuario usuario;
@@ -10,7 +12,7 @@ public class TareaUsuario {
             parentColumn = "idUsuario",
             entityColumn = "idUsuario"
     )   
-    private Tarea tarea;
+    private List<Tarea> tareas;
 
     public Usuario getUsuario() {
         return usuario;
@@ -20,19 +22,19 @@ public class TareaUsuario {
         this.usuario = usuario;
     }
 
-    public Tarea getTarea() {
-        return tarea;
+    public List<Tarea> getTarea() {
+        return tareas;
     }
 
-    public void setTarea(Tarea tarea) {
-        this.tarea = tarea;
+    public void setTarea(List<Tarea> tareas) {
+        this.tareas = tareas;
     }
 
     @Override
     public String toString() {
         return "TareaUsuario{" +
                 "usuario=" + usuario +
-                ", tarea=" + tarea +
+                ", tarea=" + tareas +
                 '}';
     }
 }

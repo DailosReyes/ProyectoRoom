@@ -4,23 +4,22 @@ import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-@Entity
+@Entity(tableName = "tarea")
 public class Tarea {
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @NonNull
-    public String idTarea;
+    public long idTarea;
     public String titulo;
     public String descripcion;
     public String fecha;
     public boolean completada;
     @NonNull
-    public String idCategoria;
+    public long idCategoria;
     @NonNull
-    public String idUsuario;
+    public long idUsuario;
 
-    public Tarea(@NonNull String idTarea, String titulo, String descripcion, String fecha, boolean completada, String idCategoria, String idUsuario) {
-        this.idTarea = idTarea;
+    public Tarea(String titulo, String descripcion, String fecha, boolean completada, long idCategoria, long idUsuario) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.fecha = fecha;
@@ -29,9 +28,12 @@ public class Tarea {
         this.idUsuario = idUsuario;
     }
 
+    public Tarea() {
+    }
+
     @NonNull
-    public String getIdTarea() { return idTarea; }
-    public void setIdTarea(@NonNull String idTarea) { this.idTarea = idTarea; }
+    public long getIdTarea() { return idTarea; }
+    public void setIdTarea(@NonNull long idTarea) { this.idTarea = idTarea; }
 
     public String getTitulo() { return titulo; }
     public void setTitulo(String titulo) { this.titulo = titulo; }
@@ -45,9 +47,9 @@ public class Tarea {
     public boolean isCompletada() { return completada; }
     public void setCompletada(boolean completada) { this.completada = completada; }
 
-    public String getIdCategoria() { return idCategoria; }
-    public void setIdCategoria(String idCategoria) { this.idCategoria = idCategoria; }
+    public long getIdCategoria() { return idCategoria; }
+    public void setIdCategoria(long idCategoria) { this.idCategoria = idCategoria; }
 
-    public String getIdUsuario() { return idUsuario; }
-    public void setIdUsuario(String idUsuario) { this.idUsuario = idUsuario; }
+    public long getIdUsuario() { return idUsuario; }
+    public void setIdUsuario(long idUsuario) { this.idUsuario = idUsuario; }
 }
