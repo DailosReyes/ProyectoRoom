@@ -1,61 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    android:background="@color/fondo_claro"
+    android:orientation="vertical">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Gestor de Tareas (Room)"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="32dp" />
-
-    <!-- Gestión de Usuarios -->
-    <Button
-        android:id="@+id/btnInsertarUsuario"
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/barraPrincipal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Insertar Usuario"
-        android:layout_marginBottom="8dp" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/color_primario"
+        app:title="Gestor de Tareas Room"
+        app:titleTextColor="@android:color/white" />
 
-    <Button
-        android:id="@+id/btnListarUsuarios"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Ver Usuarios"
-        android:layout_marginBottom="16dp" />
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <!-- Gestión de Categorías -->
-    <Button
-        android:id="@+id/btnInsertarCategoria"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Insertar Categoría"
-        android:layout_marginBottom="8dp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUsuarios"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@color/color_primario"
+            android:text="Usuarios"
+            android:textSize="17sp"
+            app:cornerRadius="14dp"
+            app:icon="@android:drawable/ic_menu_myplaces" />
 
-    <Button
-        android:id="@+id/btnListarCategorias"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Ver Categorías"
-        android:layout_marginBottom="16dp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTareas"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@color/color_acento"
+            android:text="Tareas"
+            android:textSize="17sp"
+            app:cornerRadius="14dp"
+            app:icon="@android:drawable/ic_menu_edit" />
 
-    <!-- Gestión de Tareas -->
-    <Button
-        android:id="@+id/btnInsertarTarea"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Nueva Tarea"
-        android:layout_marginBottom="8dp" />
-
-    <Button
-        android:id="@+id/btnListarTareas"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Ver Lista de Tareas" />
-
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCategorias"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:backgroundTint="@color/color_primario_oscuro"
+            android:text="Categorías"
+            android:textSize="17sp"
+            app:cornerRadius="14dp"
+            app:icon="@android:drawable/ic_menu_agenda" />
+    </LinearLayout>
 </LinearLayout>

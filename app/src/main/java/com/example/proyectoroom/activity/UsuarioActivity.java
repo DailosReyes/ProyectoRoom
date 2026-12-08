@@ -1,0 +1,48 @@
+package com.example.proyectoroom.activity;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import com.example.proyectoroom.R;
+import com.example.proyectoroom.database.AppDatabase;
+import com.example.proyectoroom.entity.Usuario;
+
+public class UsuarioActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_formulario_simple);
+
+        Toolbar barra = findViewById(R.id.barraSuperior);
+        barra.setTitle("Agregar Usuario");
+        setSupportActionBar(barra);
+        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        barra.setNavigationOnClickListener(v -> finish());
+
+        EditText campoNombre = findViewById(R.id.campoTexto1);
+        EditText campoEmail = findViewById(R.id.campoTexto2);
+        Button btnGuardar = findViewById(R.id.btnGuardar);
+
+        campoNombre.setHint("Nombre");
+        campoEmail.setHint("Email");
+        btnGuardar.setText("Guardar Usuario");
+
+        btnGuardar.setOnClickListener(v -> {
+            String nombre = campoNombre.getText().toString().trim();
+            String email = campoEmail.getText().toString().trim();
+            if (nombre.isEmpty() || email.isEmpty()) {
+                Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Usuario usuario = new Usuario();
+            usuario.setNombre(nombre);
+            usuario.setEmail(email);
+            AppDatabase.getInstance(this).daoUsuario().insert(usuario);
+            Toast.makeText(this, "Usuario guardado", Toast.LENGTH_SHORT).show();
+            finish();
+        });
+    }
+}

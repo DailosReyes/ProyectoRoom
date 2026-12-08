@@ -30,6 +30,14 @@ public class TareaUsuario {
         this.tareas = tareas;
     }
 
+    public List<Tarea> getTareas() {
+        return tareas;
+    }
+
+    public void setTareas(List<Tarea> tareas) {
+        this.tareas = tareas;
+    }
+
     @Override
     public String toString() {
         return "TareaUsuario{" +
