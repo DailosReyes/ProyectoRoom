@@ -64,8 +64,8 @@
 
         <ImageButton
             android:id="@+id/btnEditarElemento"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Editar"
             android:src="@android:drawable/ic_menu_edit"
@@ -73,8 +73,8 @@
 
         <ImageButton
             android:id="@+id/btnEliminarElemento"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Eliminar"
             android:src="@android:drawable/ic_menu_delete"

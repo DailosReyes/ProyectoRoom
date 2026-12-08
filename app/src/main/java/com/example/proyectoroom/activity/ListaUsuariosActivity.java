@@ -3,11 +3,17 @@ package com.example.proyectoroom.activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.proyectoroom.R;
@@ -23,7 +29,17 @@ public class ListaUsuariosActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_lista_general);
+
+        View mainView = findViewById(R.id.main);
+        if (mainView != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        }
 
         baseDatos = AppDatabase.getInstance(this);
         Toolbar barra = findViewById(R.id.barraSuperior);
@@ -59,7 +75,10 @@ public class ListaUsuariosActivity extends AppCompatActivity {
                         .setTitle("Eliminar Usuario")
                         .setMessage("¿Eliminar a " + usuario.getNombre() + "? Se borrarán sus tareas asociadas.")
                         .setPositiveButton("Eliminar", (dialogo, boton) -> {
-                            baseDatos.daoUsuario().eliminarUsuario(usuario.getIdUsuario());
+                            baseDatos.runInTransaction(() -> {
+                                baseDatos.daoTarea().eliminarTareasPorUsuario(usuario.getIdUsuario());
+                                baseDatos.daoUsuario().eliminarUsuario(usuario.getIdUsuario());
+                            });
                             cargarLista();
                         })
                         .setNegativeButton("Cancelar", null)
@@ -69,6 +88,7 @@ public class ListaUsuariosActivity extends AppCompatActivity {
     }
 
     private void mostrarDialogoEditar(Usuario usuario) {
+        ScrollView scroll = new ScrollView(this);
         LinearLayout contenedor = new LinearLayout(this);
         contenedor.setOrientation(LinearLayout.VERTICAL);
         contenedor.setPadding(50, 30, 50, 10);
@@ -83,9 +103,11 @@ public class ListaUsuariosActivity extends AppCompatActivity {
         campoEmail.setHint("Email");
         contenedor.addView(campoEmail);
 
+        scroll.addView(contenedor);
+
         new AlertDialog.Builder(this)
                 .setTitle("Modificar Usuario")
-                .setView(contenedor)
+                .setView(scroll)
                 .setPositiveButton("Guardar", (dialogo, boton) -> {
                     String nuevoNombre = campoNombre.getText().toString().trim();
                     String nuevoEmail = campoEmail.getText().toString().trim();

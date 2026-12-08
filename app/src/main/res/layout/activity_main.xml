@@ -15,43 +15,49 @@
         app:title="Gestor de Tareas Room"
         app:titleTextColor="@android:color/white" />
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:fillViewport="true">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnUsuarios"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginBottom="16dp"
-            android:backgroundTint="@color/color_primario"
-            android:text="Usuarios"
-            android:textSize="17sp"
-            app:cornerRadius="14dp"
-            app:icon="@android:drawable/ic_menu_myplaces" />
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnTareas"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginBottom="16dp"
-            android:backgroundTint="@color/color_acento"
-            android:text="Tareas"
-            android:textSize="17sp"
-            app:cornerRadius="14dp"
-            app:icon="@android:drawable/ic_menu_edit" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUsuarios"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="@color/color_primario"
+                android:text="Usuarios"
+                android:textSize="17sp"
+                app:cornerRadius="14dp"
+                app:icon="@android:drawable/ic_menu_myplaces" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnCategorias"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:backgroundTint="@color/color_primario_oscuro"
-            android:text="Categorías"
-            android:textSize="17sp"
-            app:cornerRadius="14dp"
-            app:icon="@android:drawable/ic_menu_agenda" />
-    </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTareas"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="@color/color_acento"
+                android:text="Tareas"
+                android:textSize="17sp"
+                app:cornerRadius="14dp"
+                app:icon="@android:drawable/ic_menu_edit" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCategorias"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:backgroundTint="@color/color_primario_oscuro"
+                android:text="Categorías"
+                android:textSize="17sp"
+                app:cornerRadius="14dp"
+                app:icon="@android:drawable/ic_menu_agenda" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

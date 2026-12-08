@@ -3,11 +3,17 @@ package com.example.proyectoroom.activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.proyectoroom.R;
@@ -23,7 +29,17 @@ public class ListaCategoriasActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_lista_general);
+
+        View mainView = findViewById(R.id.main);
+        if (mainView != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        }
 
         baseDatos = AppDatabase.getInstance(this);
         Toolbar barra = findViewById(R.id.barraSuperior);
@@ -69,6 +85,7 @@ public class ListaCategoriasActivity extends AppCompatActivity {
     }
 
     private void mostrarDialogoEditar(Categoria categoria) {
+        ScrollView scroll = new ScrollView(this);
         LinearLayout contenedor = new LinearLayout(this);
         contenedor.setOrientation(LinearLayout.VERTICAL);
         contenedor.setPadding(50, 30, 50, 10);
@@ -83,9 +100,11 @@ public class ListaCategoriasActivity extends AppCompatActivity {
         campoDescripcion.setHint("Descripción");
         contenedor.addView(campoDescripcion);
 
+        scroll.addView(contenedor);
+
         new AlertDialog.Builder(this)
                 .setTitle("Modificar Categoría")
-                .setView(contenedor)
+                .setView(scroll)
                 .setPositiveButton("Guardar", (dialogo, boton) -> {
                     String nuevoNombre = campoNombre.getText().toString().trim();
                     String nuevaDescripcion = campoDescripcion.getText().toString().trim();

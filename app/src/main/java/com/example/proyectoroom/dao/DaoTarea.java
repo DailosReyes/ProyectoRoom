@@ -25,4 +25,7 @@ public interface DaoTarea {
 
     @Query("DELETE FROM tarea WHERE idTarea = :idTarea")
     void eliminarTarea(long idTarea);
+
+    @Query("DELETE FROM tarea WHERE idUsuario = :idUsuario")
+    void eliminarTareasPorUsuario(long idUsuario);
 }

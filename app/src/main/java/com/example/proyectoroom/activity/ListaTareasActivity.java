@@ -10,10 +10,15 @@ import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.proyectoroom.R;
@@ -39,7 +44,17 @@ public class ListaTareasActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_lista_tareas);
+
+        View mainView = findViewById(R.id.main);
+        if (mainView != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        }
 
         baseDatos = AppDatabase.getInstance(this);
 
@@ -147,6 +162,7 @@ public class ListaTareasActivity extends AppCompatActivity {
     }
 
     private void mostrarDialogoEditar(Tarea tarea) {
+        ScrollView scroll = new ScrollView(this);
         LinearLayout contenedor = new LinearLayout(this);
         contenedor.setOrientation(LinearLayout.VERTICAL);
         contenedor.setPadding(50, 30, 50, 10);
@@ -198,9 +214,11 @@ public class ListaTareasActivity extends AppCompatActivity {
         }
         contenedor.addView(desplegableCategoria);
 
+        scroll.addView(contenedor);
+
         new AlertDialog.Builder(this)
                 .setTitle("Modificar Tarea")
-                .setView(contenedor)
+                .setView(scroll)
                 .setPositiveButton("Guardar", (dialogo, boton) -> {
                     String nuevoTitulo = campoTitulo.getText().toString().trim();
                     if (nuevoTitulo.isEmpty()) {
