@@ -46,7 +46,7 @@ public class ListaCategoriasActivity extends AppCompatActivity {
     }
 
     private void cargarLista() {
-        List<Categoria> lista = baseDatos.daoCategoria().getAll();
+        List<Categoria> lista = baseDatos.daoCategoria().obtenerCategorias();
         listaElementos.setAdapter(new AdaptadorCategoria(lista, new AdaptadorCategoria.AccionesCategoria() {
             @Override
             public void alEditar(Categoria categoria) {
@@ -59,7 +59,7 @@ public class ListaCategoriasActivity extends AppCompatActivity {
                         .setTitle("Eliminar Categoría")
                         .setMessage("¿Eliminar '" + categoria.getNombre() + "'?")
                         .setPositiveButton("Eliminar", (dialogo, boton) -> {
-                            baseDatos.daoCategoria().delete(categoria);
+                            baseDatos.daoCategoria().eliminarCategoria(categoria.getIdCategoria());
                             cargarLista();
                         })
                         .setNegativeButton("Cancelar", null)
@@ -87,9 +87,11 @@ public class ListaCategoriasActivity extends AppCompatActivity {
                 .setTitle("Modificar Categoría")
                 .setView(contenedor)
                 .setPositiveButton("Guardar", (dialogo, boton) -> {
-                    categoria.setNombre(campoNombre.getText().toString().trim());
-                    categoria.setDescripcion(campoDescripcion.getText().toString().trim());
-                    baseDatos.daoCategoria().update(categoria);
+                    String nuevoNombre = campoNombre.getText().toString().trim();
+                    String nuevaDescripcion = campoDescripcion.getText().toString().trim();
+                    categoria.setNombre(nuevoNombre);
+                    categoria.setDescripcion(nuevaDescripcion);
+                    baseDatos.daoCategoria().actualizarCategoria(categoria.getIdCategoria(), nuevoNombre, nuevaDescripcion);
                     Toast.makeText(this, "Categoría actualizada", Toast.LENGTH_SHORT).show();
                     cargarLista();
                 })

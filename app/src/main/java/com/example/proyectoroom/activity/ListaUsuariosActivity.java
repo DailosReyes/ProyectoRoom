@@ -46,7 +46,7 @@ public class ListaUsuariosActivity extends AppCompatActivity {
     }
 
     private void cargarLista() {
-        List<Usuario> lista = baseDatos.daoUsuario().getAll();
+        List<Usuario> lista = baseDatos.daoUsuario().obtenerUsuarios();
         listaElementos.setAdapter(new AdaptadorUsuario(lista, new AdaptadorUsuario.AccionesUsuario() {
             @Override
             public void alEditar(Usuario usuario) {
@@ -59,7 +59,7 @@ public class ListaUsuariosActivity extends AppCompatActivity {
                         .setTitle("Eliminar Usuario")
                         .setMessage("¿Eliminar a " + usuario.getNombre() + "? Se borrarán sus tareas asociadas.")
                         .setPositiveButton("Eliminar", (dialogo, boton) -> {
-                            baseDatos.daoUsuario().delete(usuario);
+                            baseDatos.daoUsuario().eliminarUsuario(usuario.getIdUsuario());
                             cargarLista();
                         })
                         .setNegativeButton("Cancelar", null)
@@ -87,9 +87,11 @@ public class ListaUsuariosActivity extends AppCompatActivity {
                 .setTitle("Modificar Usuario")
                 .setView(contenedor)
                 .setPositiveButton("Guardar", (dialogo, boton) -> {
-                    usuario.setNombre(campoNombre.getText().toString().trim());
-                    usuario.setEmail(campoEmail.getText().toString().trim());
-                    baseDatos.daoUsuario().update(usuario);
+                    String nuevoNombre = campoNombre.getText().toString().trim();
+                    String nuevoEmail = campoEmail.getText().toString().trim();
+                    usuario.setNombre(nuevoNombre);
+                    usuario.setEmail(nuevoEmail);
+                    baseDatos.daoUsuario().actualizarUsuario(usuario.getIdUsuario(), nuevoNombre, nuevoEmail);
                     Toast.makeText(this, "Usuario actualizado", Toast.LENGTH_SHORT).show();
                     cargarLista();
                 })

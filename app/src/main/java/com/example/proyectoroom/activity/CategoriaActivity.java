@@ -40,7 +40,7 @@ public class CategoriaActivity extends AppCompatActivity {
             Categoria categoria = new Categoria();
             categoria.setNombre(nombre);
             categoria.setDescripcion(descripcion);
-            AppDatabase.getInstance(this).daoCategoria().insert(categoria);
+            AppDatabase.getInstance(this).daoCategoria().insertarCategoria(categoria);
             Toast.makeText(this, "Categoría guardada", Toast.LENGTH_SHORT).show();
             finish();
         });

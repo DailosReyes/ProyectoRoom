@@ -66,8 +66,8 @@ public class ListaTareasActivity extends AppCompatActivity {
     }
 
     private void cargarDesplegablesFiltro() {
-        todosLosUsuarios = baseDatos.daoUsuario().getAll();
-        todasLasCategorias = baseDatos.daoCategoria().getAll();
+        todosLosUsuarios = baseDatos.daoUsuario().obtenerUsuarios();
+        todasLasCategorias = baseDatos.daoCategoria().obtenerCategorias();
 
         List<Usuario> opcionesUsuario = new ArrayList<>();
         Usuario opcionTodosU = new Usuario();
@@ -111,7 +111,7 @@ public class ListaTareasActivity extends AppCompatActivity {
         Usuario usuarioFiltro = (Usuario) desplegableFiltroUsuario.getSelectedItem();
         Categoria categoriaFiltro = (Categoria) desplegableFiltroCategoria.getSelectedItem();
 
-        List<Tarea> todasLasTareas = baseDatos.daoTarea().getAll();
+        List<Tarea> todasLasTareas = baseDatos.daoTarea().obtenerTareas();
         List<Tarea> tareasFiltradas = new ArrayList<>();
 
         for (Tarea t : todasLasTareas) {
@@ -137,7 +137,7 @@ public class ListaTareasActivity extends AppCompatActivity {
                         .setTitle("Eliminar Tarea")
                         .setMessage("¿Seguro que quieres borrar '" + tarea.getTitulo() + "'?")
                         .setPositiveButton("Eliminar", (dialogo, boton) -> {
-                            baseDatos.daoTarea().delete(tarea);
+                            baseDatos.daoTarea().eliminarTarea(tarea.getIdTarea());
                             aplicarFiltros();
                         })
                         .setNegativeButton("Cancelar", null)
@@ -207,18 +207,34 @@ public class ListaTareasActivity extends AppCompatActivity {
                         Toast.makeText(this, "El título no puede estar vacío", Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    tarea.setTitulo(nuevoTitulo);
-                    tarea.setDescripcion(campoDescripcion.getText().toString().trim());
-                    tarea.setFecha(campoFecha.getText().toString().trim());
-                    tarea.setCompletada(casillaCompletada.isChecked());
+                    String nuevaDescripcion = campoDescripcion.getText().toString().trim();
+                    String nuevaFecha = campoFecha.getText().toString().trim();
+                    boolean completada = casillaCompletada.isChecked();
+                    long idUsuario = tarea.getIdUsuario();
+                    long idCategoria = tarea.getIdCategoria();
                     if (desplegableUsuario.getSelectedItem() != null) {
-                        tarea.setIdUsuario(((Usuario) desplegableUsuario.getSelectedItem()).getIdUsuario());
+                        idUsuario = ((Usuario) desplegableUsuario.getSelectedItem()).getIdUsuario();
                     }
                     if (desplegableCategoria.getSelectedItem() != null) {
-                        tarea.setIdCategoria(((Categoria) desplegableCategoria.getSelectedItem()).getIdCategoria());
+                        idCategoria = ((Categoria) desplegableCategoria.getSelectedItem()).getIdCategoria();
                     }
 
-                    baseDatos.daoTarea().update(tarea);
+                    tarea.setTitulo(nuevoTitulo);
+                    tarea.setDescripcion(nuevaDescripcion);
+                    tarea.setFecha(nuevaFecha);
+                    tarea.setCompletada(completada);
+                    tarea.setIdUsuario(idUsuario);
+                    tarea.setIdCategoria(idCategoria);
+
+                    baseDatos.daoTarea().actualizarTarea(
+                            tarea.getIdTarea(),
+                            nuevoTitulo,
+                            nuevaDescripcion,
+                            nuevaFecha,
+                            completada,
+                            idCategoria,
+                            idUsuario
+                    );
                     Toast.makeText(this, "Tarea actualizada", Toast.LENGTH_SHORT).show();
                     aplicarFiltros();
                 })

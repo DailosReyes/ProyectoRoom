@@ -54,8 +54,8 @@ public class NuevaTareaActivity extends AppCompatActivity {
     }
 
     private void cargarDesplegables() {
-        List<Usuario> listaUsuarios = baseDatos.daoUsuario().getAll();
-        List<Categoria> listaCategorias = baseDatos.daoCategoria().getAll();
+        List<Usuario> listaUsuarios = baseDatos.daoUsuario().obtenerUsuarios();
+        List<Categoria> listaCategorias = baseDatos.daoCategoria().obtenerCategorias();
 
         if (listaUsuarios.isEmpty() || listaCategorias.isEmpty()) {
             Toast.makeText(this, "Debes crear al menos un usuario y una categoría antes", Toast.LENGTH_LONG).show();
@@ -103,7 +103,7 @@ public class NuevaTareaActivity extends AppCompatActivity {
         nuevaTarea.setIdUsuario(usuarioSeleccionado.getIdUsuario());
         nuevaTarea.setIdCategoria(categoriaSeleccionada.getIdCategoria());
 
-        baseDatos.daoTarea().insert(nuevaTarea);
+        baseDatos.daoTarea().insertarTarea(nuevaTarea);
         Toast.makeText(this, "Tarea guardada correctamente", Toast.LENGTH_SHORT).show();
         finish();
     }

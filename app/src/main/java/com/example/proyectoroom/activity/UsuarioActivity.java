@@ -40,7 +40,7 @@ public class UsuarioActivity extends AppCompatActivity {
             Usuario usuario = new Usuario();
             usuario.setNombre(nombre);
             usuario.setEmail(email);
-            AppDatabase.getInstance(this).daoUsuario().insert(usuario);
+            AppDatabase.getInstance(this).daoUsuario().insertarUsuario(usuario);
             Toast.makeText(this, "Usuario guardado", Toast.LENGTH_SHORT).show();
             finish();
         });
